@@ -114,6 +114,32 @@ python miuitask.py
   $env:HTTPS_PROXY = ""
   ```
 
+## 飞牛 OS 部署补充
+
+### 基础镜像拉取失败（Docker Hub 不通 / fnOS 镜像源 401）
+
+部分网络环境下 Docker Hub 直连超时，飞牛自带的 `https://docker.fnnas.com` 镜像源返回 401。可用第三方镜像源手动拉取并打本地标签，`Dockerfile` 无需改动：
+
+```bash
+docker pull docker.1ms.run/library/python:3.13-slim
+docker tag docker.1ms.run/library/python:3.13-slim python:3.13-slim
+docker compose build
+```
+
+### 首次扫码登录
+
+仓库自带的 `qr_wait.py` 依赖 `/tmp/qr_login_url.txt`，但仓库内没有生成该文件的脚本。请使用 `qr_login_full.py` 完成扫码登录：
+
+```bash
+docker compose run --rm miui-sign python qr_login_full.py
+```
+
+脚本会打印字符二维码并保存 `data/qr_login.png`，扫码确认后自动把 cookie 写入 `data/config.yaml`。
+
+### 定时任务的注意事项
+
+`deploy.sh` 会把随机延迟逻辑写入 `cron_run.sh`，再由 crontab 调用。原因是 crontab 里的 `%` 会被当作命令输入结束符，且 `/bin/sh` 没有 `$RANDOM`，直接写在 crontab 里会导致任务无法执行。
+
 ## 致谢
 
 基于 [miui-auto-tasks](https://github.com/0-8-4/miui-auto-tasks) 项目修改。

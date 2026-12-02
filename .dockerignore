@@ -1,0 +1,8 @@
+.git
+data/config.yaml
+data/config.json
+data/*.png
+logs
+cron.log
+__pycache__
+*.pyc

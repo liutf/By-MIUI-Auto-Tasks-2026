@@ -1,6 +1,6 @@
 #!/bin/bash
 # 飞牛 OS 一键部署脚本 — 小米社区自动签到（By-MIUI 版）
-# 用法：在 NAS 上把整个 deploy 目录上传后，cd 到该目录执行：bash deploy.sh
+# 用法：cd 到部署目录执行：bash deploy.sh
 # 前提：飞牛 OS 已开启 SSH、已安装 Docker 应用
 
 set -e
@@ -36,8 +36,18 @@ echo "试运行一次..."
 docker compose run --rm miui-sign
 
 # 6. 配置 crontab（每天 5 点，随机延迟 0-30 分钟）
+# cron 会把命令里的 % 当作输入结束符，且 /bin/sh 没有 $RANDOM，
+# 所以实际逻辑放进 cron_run.sh（用 bash 执行），crontab 只做简单调用。
 echo "配置定时任务..."
-CRON_LINE="5 5 * * * cd $DEPLOY_DIR && sleep \$((RANDOM % 1800)) && docker compose run --rm miui-sign >> $DEPLOY_DIR/cron.log 2>&1"
+cat > "$DEPLOY_DIR/cron_run.sh" <<INNER_EOF
+#!/bin/bash
+unset http_proxy https_proxy all_proxy HTTP_PROXY HTTPS_PROXY ALL_PROXY
+cd "$DEPLOY_DIR" || exit 1
+sleep \$((RANDOM % 1800))
+docker compose run --rm miui-sign >> "$DEPLOY_DIR/cron.log" 2>&1
+INNER_EOF
+chmod +x "$DEPLOY_DIR/cron_run.sh"
+CRON_LINE="5 5 * * * /bin/bash $DEPLOY_DIR/cron_run.sh"
 (crontab -l 2>/dev/null | grep -v "miui-sign" ; echo "$CRON_LINE") | crontab -
 
 echo "===== 部署完成 ====="
