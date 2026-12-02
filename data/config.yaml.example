@@ -1,0 +1,41 @@
+# 小米社区自动签到配置模板
+# 使用方法：复制为 config.yaml 后填写
+#   cp data/config.yaml.example data/config.yaml
+
+preference:
+    geetest_url: ''
+    geetest_params: {}
+    geetest_data: {}
+    api_key: '在这里填2Captcha的API Key'  # 触发人机验证时必需
+
+accounts:
+-   uid: '在这里填小米账号UID（不是手机号）'
+    password: '在这里填密码（明文或32位MD5）'
+    # 方式一（推荐）：扫码登录脚本会自动把 cookie 写进这里
+    cookies:
+        passToken: ''
+        miui_vip_a_serviceToken: ''
+        miui_vip_a_slh: ''
+        miui_vip_a_ph: ''
+        cUserId: ''
+    login_user_agent: 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Safari/537.36'
+    user_agent: 'Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/116.0.0.0 Safari/537.36'
+    device: ''
+    device_model: ''
+    CheckIn: true
+    BrowseUserPage: false
+    BrowsePost: false
+    BrowseVideoPost: false
+    ThumbUp: false
+    BrowseSpecialPage: false
+    BoardFollow: false
+    CarrotPull: false
+    WxSign: false
+
+ONEPUSH:
+    notifier: ''  # 留空 = 不推送；可填 bark/dingtalk/telegram 等
+    params:
+        title: 小米社区签到
+        markdown: false
+        token: ''
+        userid: ''

@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 *.pyo
 logs/
+
+# 用户凭据配置（含 cookie/2Captcha key），禁止提交；保留 example 模板
+data/config.yaml
+data/config.json
+cron.log

@@ -1,0 +1,10 @@
+services:
+  miui-sign:
+    build: .
+    container_name: miui-sign
+    restart: "no"
+    volumes:
+      - ./data:/srv/data
+      - ./logs:/srv/logs
+    environment:
+      - TZ=Asia/Shanghai
