@@ -7,3 +7,4 @@ logs/
 data/config.yaml
 data/config.json
 cron.log
+.last_sign_date

@@ -6,3 +6,4 @@ logs
 cron.log
 __pycache__
 *.pyc
+.last_sign_date
